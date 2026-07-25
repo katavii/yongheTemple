@@ -1,0 +1,62 @@
+<view class="poster-page {{animationEnabled ? '' : 'no-animation'}}">
+  <view class="page-header">
+    <text class="header-title">打卡海报</text>
+    <text class="header-desc">生成国风打卡海报，分享你的文化之旅</text>
+  </view>
+
+  <view class="template-section">
+    <text class="section-label">选择海报模板</text>
+    <scroll-view scroll-x class="template-scroll" enable-flex>
+      <view class="template-list">
+        <view
+          class="template-item {{selectedTemplate === item.id ? 'active' : ''}}"
+          wx:for="{{templates}}"
+          wx:key="id"
+          bindtap="selectTemplate"
+          data-id="{{item.id}}"
+          style="background: {{item.bgColor}}; border-color: {{item.borderColor}};"
+        >
+          <view class="template-preview" style="border-color: {{item.accentColor}};"></view>
+          <text class="template-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="preview-section">
+    <canvas type="2d" id="posterCanvas" class="poster-canvas"></canvas>
+    <view class="lotus-burst-overlay {{showLotus ? 'lotus-burst' : ''}}" wx:if="{{showLotus}}">
+      <view class="lotus-icon">
+        <y-icon name="lotus" size="lg" color="#D85A4A" />
+      </view>
+      <text class="lotus-text">海报生成成功</text>
+    </view>
+  </view>
+
+  <view class="custom-section">
+    <text class="section-label">自定义文案</text>
+    <input
+      class="custom-input"
+      placeholder="写下你的打卡心情..."
+      value="{{customText}}"
+      bindinput="onTextInput"
+      maxlength="30"
+    />
+    <text class="char-count">{{customText.length}}/30</text>
+  </view>
+
+  <view class="action-bar safe-bottom">
+    <button class="action-btn secondary" bindtap="generatePoster">
+      <y-icon name="camera" size="sm" color="#B8963E" />
+      <text>生成</text>
+    </button>
+    <button class="action-btn primary" bindtap="savePoster" disabled="{{!posterReady}}">
+      <y-icon name="save" size="sm" color="#FFFFFF" />
+      <text>保存</text>
+    </button>
+    <button class="action-btn outline" bindtap="sharePoster" disabled="{{!posterReady}}">
+      <y-icon name="share" size="sm" color="#D85A4A" />
+      <text>分享</text>
+    </button>
+  </view>
+</view>

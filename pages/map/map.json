@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "卡通导览地图",
+  "navigationBarBackgroundColor": "#F8F3E9",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "temple-popup": "/components/temple-popup/temple-popup",
+    "y-icon": "/components/y-icon/y-icon",
+    "incense-loading": "/components/incense-loading/incense-loading"
+  }
+}

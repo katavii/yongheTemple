@@ -1,0 +1,49 @@
+/* 雍和宫导览 · 设计令牌（RFC 3.1 标准色值） */
+page {
+  --color-primary: #D85A4A;
+  --color-primary-dark: #C94A3A;
+  --color-gold: #E6C26E;
+  --color-gold-dark: #B8963E;
+  --color-blue: #8FB2C2;
+  --color-blue-dark: #6B96A8;
+  --color-bg: #F8F3E9;
+  --color-bg-warm: #F5EDD6;
+  --color-text: #3A322C;
+  --color-text-secondary: #5A524C;
+  --color-text-muted: #8B7355;
+  --color-surface: #FFFFFF;
+  --color-road: #E9E3D9;
+  --color-green: #B4C9B8;
+  --color-scrim: rgba(58, 50, 44, 0.55);
+
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 48rpx;
+  --radius-full: 999rpx;
+
+  --shadow-sm: 0 4rpx 12rpx rgba(58, 50, 44, 0.06);
+  --shadow-md: 0 8rpx 24rpx rgba(58, 50, 44, 0.1);
+  --shadow-lg: 0 16rpx 48rpx rgba(58, 50, 44, 0.14);
+  --shadow-gold: 0 8rpx 32rpx rgba(230, 194, 110, 0.35);
+  --shadow-primary: 0 8rpx 28rpx rgba(216, 90, 74, 0.32);
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 48rpx;
+  --space-2xl: 64rpx;
+
+  --font-display: 56rpx;
+  --font-title: 40rpx;
+  --font-heading: 32rpx;
+  --font-body: 28rpx;
+  --font-caption: 24rpx;
+  --font-small: 22rpx;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+}

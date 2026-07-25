@@ -1,0 +1,51 @@
+<view class="routes-page {{animationEnabled ? '' : 'no-animation'}}">
+  <view class="page-header">
+    <text class="header-title">选择游览路线</text>
+    <text class="header-desc">三套预设路线，一键启用地图导航</text>
+    <view class="header-ornament">
+      <view class="page-ornament-line"></view>
+      <view class="page-ornament-dot"></view>
+      <view class="page-ornament-line"></view>
+    </view>
+  </view>
+
+  <view class="route-list">
+    <view
+      class="route-card {{animationEnabled ? 'animation-float' : ''}}"
+      wx:for="{{routes}}"
+      wx:key="id"
+      style="animation-delay: {{index * 0.2}}s;"
+    >
+      <view class="route-header">
+        <view class="route-icon-wrap">
+          <y-icon name="{{item.iconType}}" size="lg" color="#D85A4A" />
+        </view>
+        <view class="route-info">
+          <text class="route-name">{{item.name}}</text>
+          <text class="route-duration">{{item.duration}}</text>
+        </view>
+      </view>
+      <text class="route-desc">{{item.description}}</text>
+
+      <view class="route-temples">
+        <view class="temple-chip" wx:for="{{item.templeNames}}" wx:for-item="tName" wx:key="*this">
+          {{tName}}
+        </view>
+      </view>
+
+      <view class="photo-section" wx:if="{{item.photoSpots}}">
+        <view class="photo-title">
+          <y-icon name="camera" size="sm" color="#D85A4A" />
+          <text>网红打卡点位</text>
+        </view>
+        <text class="photo-spot" wx:for="{{item.photoSpots}}" wx:for-item="spot" wx:key="*this">· {{spot}}</text>
+        <text class="photo-time" wx:if="{{item.bestTime}}">最佳时段：{{item.bestTime}}</text>
+      </view>
+
+      <button class="btn-primary route-btn" bindtap="startRoute" data-id="{{item.id}}">
+        <y-icon name="navigate" size="sm" color="#FFFFFF" />
+        <text>启用此路线导航</text>
+      </button>
+    </view>
+  </view>
+</view>

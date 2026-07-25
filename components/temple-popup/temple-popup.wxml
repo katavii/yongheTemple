@@ -1,0 +1,81 @@
+<view class="popup-mask" wx:if="{{visible}}" bindtap="onClose">
+  <view class="popup-content {{animationEnabled ? 'popup-enter' : ''}}" catchtap="preventClose">
+    <view class="popup-drag-bar"></view>
+
+    <view class="popup-header">
+      <view class="temple-icon-wrap" style="background: {{temple.color}};">
+        <text class="temple-char">{{iconChar}}</text>
+      </view>
+      <view class="header-info">
+        <text class="temple-name">{{temple.name}}</text>
+        <view class="build-tag">
+          <text class="tag-dot"></text>
+          <text>{{temple.buildTag}}</text>
+        </view>
+      </view>
+      <view class="close-btn" bindtap="onClose" aria-label="关闭">
+        <y-icon name="close" size="sm" color="#FFFFFF" />
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="popup-body">
+      <view class="card">
+        <view class="card-title">殿堂简介</view>
+        <text class="card-text">{{temple.intro}}</text>
+      </view>
+
+      <view class="card" wx:if="{{buddhas.length > 0}}">
+        <view class="card-title">殿内供奉神佛</view>
+        <scroll-view scroll-x class="buddha-scroll" enable-flex>
+          <view class="buddha-list">
+            <view
+              class="buddha-item {{animationEnabled ? 'animation-float' : ''}}"
+              wx:for="{{buddhas}}"
+              wx:key="id"
+              bindtap="onBuddhaTap"
+              data-id="{{item.id}}"
+              style="animation-delay: {{index * 0.1}}s;"
+            >
+              <buddha-avatar
+                char="{{item.iconChar}}"
+                bgColor="{{item.color}}"
+                size="xl"
+                glow="{{animationEnabled}}"
+                animationEnabled="{{animationEnabled}}"
+              />
+              <text class="buddha-name">{{item.name}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="card" wx:else>
+        <view class="card-title">建筑说明</view>
+        <text class="card-text">本建筑为礼制或文史建筑，无供奉神像，适合了解建筑历史与礼制文化。</text>
+      </view>
+
+      <view class="card">
+        <view class="card-title">逛殿须知</view>
+        <text class="card-text">{{temple.visitTips}}</text>
+        <view class="tips-tags">
+          <view class="tag tag-red" wx:if="{{temple.noPhoto}}">
+            <y-icon name="nophoto" size="sm" color="#D85A4A" />
+            <text>禁拍区域</text>
+          </view>
+          <text class="tag tag-gold">{{temple.crowdTip}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="popup-footer">
+      <button class="footer-btn outline" bindtap="onNavigate">
+        <y-icon name="navigate" size="sm" color="#D85A4A" />
+        <text>前往导航</text>
+      </button>
+      <button class="footer-btn outline" bindtap="onFavorite">
+        <y-icon name="{{isFavorite ? 'heart' : 'heart-outline'}}" size="sm" color="#D85A4A" />
+        <text>{{isFavorite ? '已收藏' : '收藏殿堂'}}</text>
+      </button>
+    </view>
+  </view>
+</view>

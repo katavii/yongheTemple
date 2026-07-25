@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "个人中心",
+  "navigationBarBackgroundColor": "#D85A4A",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "y-icon": "/components/y-icon/y-icon",
+    "buddha-avatar": "/components/buddha-avatar/buddha-avatar"
+  }
+}

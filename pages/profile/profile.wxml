@@ -1,0 +1,117 @@
+<view class="profile-page">
+  <view class="profile-header">
+    <view class="avatar-wrap">
+      <text class="avatar-char">雍</text>
+    </view>
+    <text class="user-title">云游雍和</text>
+    <text class="user-desc">景区导航与传统文化科普</text>
+    <view class="header-ornament">
+      <view class="ornament-line"></view>
+      <view class="ornament-dot"></view>
+      <view class="ornament-line"></view>
+    </view>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-item">
+      <text class="stat-num">{{favoriteTemples.length}}</text>
+      <text class="stat-label">收藏殿堂</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{favoriteBuddhas.length}}</text>
+      <text class="stat-label">收藏佛像</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{history.length}}</text>
+      <text class="stat-label">浏览记录</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的收藏</view>
+    <view class="tab-bar">
+      <text class="tab {{activeTab === 'temple' ? 'active' : ''}}" bindtap="switchTab" data-tab="temple">殿堂</text>
+      <text class="tab {{activeTab === 'buddha' ? 'active' : ''}}" bindtap="switchTab" data-tab="buddha">佛像</text>
+    </view>
+
+    <view class="fav-list" wx:if="{{activeTab === 'temple'}}">
+      <view class="fav-item" wx:for="{{favoriteTemples}}" wx:key="id" bindtap="goTemple" data-id="{{item.id}}">
+        <view class="fav-icon" style="background: {{item.color}};">
+          <text>{{item.iconChar}}</text>
+        </view>
+        <text class="fav-name">{{item.name}}</text>
+        <y-icon name="arrow-right" size="sm" color="#C4B5A0" />
+      </view>
+      <view class="empty" wx:if="{{favoriteTemples.length === 0}}">暂无收藏殿堂</view>
+    </view>
+
+    <view class="fav-list" wx:if="{{activeTab === 'buddha'}}">
+      <view class="fav-item" wx:for="{{favoriteBuddhas}}" wx:key="id" bindtap="goBuddha" data-id="{{item.id}}">
+        <buddha-avatar char="{{item.iconChar}}" bgColor="{{item.color}}" size="sm" />
+        <text class="fav-name">{{item.name}}</text>
+        <y-icon name="arrow-right" size="sm" color="#C4B5A0" />
+      </view>
+      <view class="empty" wx:if="{{favoriteBuddhas.length === 0}}">暂无收藏佛像</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">浏览记录</view>
+    <view class="history-list" wx:if="{{history.length > 0}}">
+      <view class="history-item" wx:for="{{history}}" wx:key="timestamp" bindtap="goHistory" data-item="{{item}}">
+        <view class="history-icon {{item.type}}">
+          <y-icon name="{{item.type === 'temple' ? 'temple' : 'lotus'}}" size="sm" color="{{item.type === 'temple' ? '#D85A4A' : '#E6C26E'}}" />
+        </view>
+        <text class="history-name">{{item.name}}</text>
+        <text class="history-time">{{item.timeStr}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:else>暂无浏览记录</view>
+    <button class="btn-outline clear-btn" wx:if="{{history.length > 0}}" bindtap="clearHistory">清空记录</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">设置</view>
+    <view class="setting-list">
+      <view class="setting-item">
+        <text>关闭动效（省流量模式）</text>
+        <switch checked="{{!animationEnabled}}" bindchange="toggleAnimation" color="#D85A4A" />
+      </view>
+      <view class="setting-item">
+        <text>静音背景音乐</text>
+        <switch checked="{{muted}}" bindchange="toggleMute" color="#D85A4A" />
+      </view>
+      <view class="setting-item" bindtap="cacheMap">
+        <text>离线地图缓存</text>
+        <text class="setting-value">{{offlineMapCached ? '已缓存' : '点击缓存'}}</text>
+      </view>
+      <view class="setting-item" bindtap="clearCache" wx:if="{{offlineMapCached}}">
+        <text>清除离线缓存</text>
+        <text class="setting-value danger">点击清除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">帮助中心</view>
+    <view class="help-list">
+      <view class="help-item" wx:for="{{helpItems}}" wx:key="id" bindtap="showHelp" data-index="{{index}}">
+        <text>{{item.title}}</text>
+        <y-icon name="arrow-right" size="sm" color="#C4B5A0" />
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">隐私与合规</view>
+    <view class="compliance-card">
+      <text class="compliance-text">本小程序仅做景区导航与传统文化科普，不涉及封建迷信、宗教传教、运势测算、开光祈福服务。</text>
+    </view>
+  </view>
+
+  <view class="footer safe-bottom">
+    <text class="footer-text">雍和宫官方卡通导览工具 v1.0</text>
+  </view>
+</view>

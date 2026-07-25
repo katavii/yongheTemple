@@ -1,0 +1,101 @@
+<view class="detail-page {{animationEnabled ? '' : 'no-animation'}}" wx:if="{{buddha}}">
+  <view class="hero-section">
+    <view class="hero-bg-pattern"></view>
+    <buddha-avatar
+      char="{{iconChar}}"
+      bgColor="{{buddha.color}}"
+      size="lg"
+      glow="{{animationEnabled}}"
+      animationEnabled="{{animationEnabled}}"
+    />
+    <text class="buddha-name">{{buddha.name}}</text>
+    <text class="buddha-alias">{{buddha.alias}}</text>
+    <view class="tag-list">
+      <text class="tag tag-gold" wx:for="{{buddha.tags}}" wx:key="*this">#{{item}}</text>
+    </view>
+    <view class="hero-ornament">
+      <view class="page-ornament-line"></view>
+      <view class="page-ornament-dot"></view>
+      <view class="page-ornament-line"></view>
+    </view>
+  </view>
+
+  <view class="info-section">
+    <view class="card fade-in-up">
+      <view class="card-title">基本称谓</view>
+      <view class="info-row">
+        <text class="info-label">正式法号</text>
+        <text class="info-value">{{buddha.name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">民间俗称</text>
+        <text class="info-value">{{buddha.alias}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">所在殿堂</text>
+        <text class="info-value">{{buddha.templeName}}</text>
+      </view>
+    </view>
+
+    <view class="card fade-in-up">
+      <view class="card-title">人物背景</view>
+      <text class="info-text">{{buddha.background}}</text>
+    </view>
+
+    <view class="card fade-in-up duty-card">
+      <view class="card-title">司职职能</view>
+      <text class="info-text keyword-gold">{{buddha.duty}}</text>
+    </view>
+
+    <view class="card fade-in-up">
+      <view class="card-title">参拜礼仪</view>
+      <view class="etiquette-demo">
+        <view class="etiquette-step">
+          <view class="step-icon stand"></view>
+          <text class="step-label">站立</text>
+        </view>
+        <view class="etiquette-arrow">
+          <y-icon name="arrow-right" size="sm" color="#E6C26E" />
+        </view>
+        <view class="etiquette-step">
+          <view class="step-icon bow"></view>
+          <text class="step-label">合十</text>
+        </view>
+      </view>
+      <text class="info-text">{{buddha.etiquette}}</text>
+    </view>
+  </view>
+
+  <view class="same-temple" wx:if="{{sameTemple.length > 1}}">
+    <view class="section-title">同殿其他佛像</view>
+    <scroll-view scroll-x class="same-scroll" enable-flex>
+      <view class="same-list">
+        <view
+          class="same-item {{item.id === buddha.id ? 'active' : ''}}"
+          wx:for="{{sameTemple}}"
+          wx:key="id"
+          bindtap="switchBuddha"
+          data-id="{{item.id}}"
+        >
+          <buddha-avatar char="{{item.iconChar}}" bgColor="{{item.color}}" size="sm" />
+          <text class="same-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="bottom-bar safe-bottom">
+    <button class="action-btn" bindtap="toggleFavorite">
+      <y-icon name="{{isFavorite ? 'heart' : 'heart-outline'}}" size="sm" color="#D85A4A" />
+      <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </button>
+    <button class="action-btn" bindtap="goMap">
+      <y-icon name="map" size="sm" color="#3A322C" />
+      <text>地图定位</text>
+    </button>
+    <button class="action-btn primary" bindtap="goPoster">
+      <y-icon name="camera" size="sm" color="#FFFFFF" />
+      <text>打卡海报</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<view class="welcome-page {{animationEnabled ? '' : 'no-animation'}}">
+  <view class="paper-grain"></view>
+  <view class="axis-line"></view>
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="content" wx:if="{{loaded}}">
+    <view class="masthead reveal reveal-1">
+      <view class="masthead-meta">
+        <text>YONGHE TEMPLE</text>
+        <view class="meta-line"></view>
+        <text>BEIJING · CHINA</text>
+      </view>
+
+      <view class="title-row">
+        <view class="title-seal">
+          <text>雍</text>
+          <text>和</text>
+        </view>
+        <view class="title-copy">
+          <text class="brand-title">云游雍和</text>
+          <text class="brand-subtitle">雍和宫古建筑文化导览</text>
+        </view>
+      </view>
+
+      <view class="descriptor">
+        <view class="descriptor-mark"></view>
+        <text>建筑格局</text>
+        <text class="descriptor-dot">·</text>
+        <text>历史沿革</text>
+        <text class="descriptor-dot">·</text>
+        <text>文化知识</text>
+        <view class="descriptor-mark descriptor-mark--right"></view>
+      </view>
+    </view>
+
+    <view class="hero reveal reveal-2">
+      <image
+        class="palace-image"
+        src="/assets/home-palace.png"
+        mode="widthFix"
+        aria-label="雍和宫古建筑正立面插画"
+      />
+      <view class="hero-caption">
+        <text class="caption-index">壹</text>
+        <view class="caption-rule"></view>
+        <text>中轴礼序 · 五进院落</text>
+      </view>
+    </view>
+
+    <view class="actions reveal reveal-3">
+      <view
+        class="primary-action"
+        hover-class="primary-action--pressed"
+        bindtap="goMap"
+        role="button"
+        aria-label="院落导览地图"
+      >
+        <view class="primary-action__border"></view>
+        <view class="primary-action__body">
+          <view class="primary-action__copy">
+            <text class="primary-action__eyebrow">COURTYARD GUIDE</text>
+            <text class="primary-action__title">院落导览地图</text>
+          </view>
+          <view class="primary-action__arrow">→</view>
+        </view>
+      </view>
+
+      <view class="secondary-actions">
+        <button
+          class="secondary-action"
+          hover-class="secondary-action--pressed"
+          bindtap="goHallIndex"
+        >
+          <text class="secondary-action__index">01</text>
+          <text class="secondary-action__title">殿宇索引</text>
+          <text class="secondary-action__arrow">›</text>
+        </button>
+        <button
+          class="secondary-action"
+          hover-class="secondary-action--pressed"
+          bindtap="goCulture"
+        >
+          <text class="secondary-action__index">02</text>
+          <text class="secondary-action__title">文化速查</text>
+          <text class="secondary-action__arrow">›</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="footer reveal reveal-4">
+      <view class="tip-strip">
+        <text class="tip-label">游览提示</text>
+        <swiper autoplay circular interval="4500" vertical class="tips-swiper">
+          <swiper-item wx:for="{{tips}}" wx:key="id">
+            <text class="tip-text">{{item.text}}</text>
+          </swiper-item>
+        </swiper>
+      </view>
+
+      <view class="footer-links safe-bottom">
+        <text bindtap="goProfile">关于我们</text>
+        <text class="footer-divider">/</text>
+        <text bindtap="goBooking">官方预约指引</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-section" wx:if="{{!loaded}}">
+    <incense-loading text="正在展开院落画卷…" animationEnabled="{{animationEnabled}}" />
+  </view>
+</view>

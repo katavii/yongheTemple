@@ -1,0 +1,360 @@
+/* 矢量风格图标（纯 CSS，禁止 emoji 作结构图标） */
+.y-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.y-icon--sm { width: 32rpx; height: 32rpx; }
+.y-icon--md { width: 40rpx; height: 40rpx; }
+.y-icon--lg { width: 48rpx; height: 48rpx; }
+
+/* 地图 */
+.y-icon-map::before,
+.y-icon-map::after {
+  content: '';
+  position: absolute;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+}
+.y-icon-map::before {
+  width: 60%;
+  height: 60%;
+  top: 8%;
+  left: 8%;
+}
+.y-icon-map::after {
+  width: 50%;
+  height: 50%;
+  bottom: 8%;
+  right: 8%;
+  background: currentColor;
+  opacity: 0.15;
+}
+
+/* 书籍 */
+.y-icon-book::before {
+  content: '';
+  width: 70%;
+  height: 80%;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx 8rpx 8rpx 4rpx;
+  border-left-width: 6rpx;
+}
+
+/* 搜索 */
+.y-icon-search::before {
+  content: '';
+  width: 50%;
+  height: 50%;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  position: absolute;
+  top: 12%;
+  left: 12%;
+}
+.y-icon-search::after {
+  content: '';
+  width: 28%;
+  height: 3rpx;
+  background: currentColor;
+  position: absolute;
+  bottom: 18%;
+  right: 14%;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+}
+
+/* 路线 */
+.y-icon-route::before {
+  content: '';
+  width: 70%;
+  height: 70%;
+  border: 3rpx dashed currentColor;
+  border-radius: 8rpx;
+}
+
+/* 重置 */
+.y-icon-reset::before {
+  content: '';
+  width: 55%;
+  height: 55%;
+  border: 3rpx solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-45deg);
+}
+.y-icon-reset::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  right: 28%;
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-bottom: 12rpx solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* 定位 */
+.y-icon-locate::before {
+  content: '';
+  width: 50%;
+  height: 50%;
+  border: 3rpx solid currentColor;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.y-icon-locate::after {
+  content: '';
+  width: 20%;
+  height: 20%;
+  background: currentColor;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* 静音 */
+.y-icon-mute::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-left: 16rpx solid currentColor;
+  margin-right: 4rpx;
+}
+.y-icon-mute::after {
+  content: '';
+  width: 4rpx;
+  height: 28rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 20%;
+}
+
+/* 音量 */
+.y-icon-volume::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-left: 16rpx solid currentColor;
+}
+.y-icon-volume::after {
+  content: '';
+  width: 14rpx;
+  height: 14rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  border-left-color: transparent;
+  position: absolute;
+  right: 10%;
+}
+
+/* 导航 */
+.y-icon-navigate::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid transparent;
+  border-right: 14rpx solid transparent;
+  border-bottom: 28rpx solid currentColor;
+  border-radius: 4rpx;
+}
+
+/* 收藏 */
+.y-icon-heart::before {
+  content: '';
+  width: 16rpx;
+  height: 16rpx;
+  background: currentColor;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-45deg);
+  position: absolute;
+  left: 22%;
+  top: 28%;
+}
+.y-icon-heart::after {
+  content: '';
+  width: 16rpx;
+  height: 16rpx;
+  background: currentColor;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 22%;
+  top: 28%;
+}
+
+/* 心形空心 */
+.y-icon-heart-outline::before,
+.y-icon-heart-outline::after {
+  background: transparent;
+  border: 3rpx solid currentColor;
+  box-sizing: border-box;
+}
+
+/* 相机 */
+.y-icon-camera::before {
+  content: '';
+  width: 75%;
+  height: 60%;
+  border: 3rpx solid currentColor;
+  border-radius: 8rpx;
+}
+.y-icon-camera::after {
+  content: '';
+  width: 30%;
+  height: 30%;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* 闪电 */
+.y-icon-flash::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 10rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-top: 20rpx solid currentColor;
+  transform: skewX(-10deg);
+}
+
+/* 莲花 */
+.y-icon-lotus::before {
+  content: '';
+  width: 40%;
+  height: 40%;
+  border: 3rpx solid currentColor;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-30deg);
+  position: absolute;
+  left: 20%;
+}
+.y-icon-lotus::after {
+  content: '';
+  width: 40%;
+  height: 40%;
+  border: 3rpx solid currentColor;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(30deg);
+  position: absolute;
+  right: 20%;
+}
+
+/* 殿堂 */
+.y-icon-temple::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 20rpx solid transparent;
+  border-right: 20rpx solid transparent;
+  border-bottom: 14rpx solid currentColor;
+  position: absolute;
+  top: 10%;
+}
+.y-icon-temple::after {
+  content: '';
+  width: 60%;
+  height: 45%;
+  background: currentColor;
+  border-radius: 4rpx 4rpx 0 0;
+  position: absolute;
+  bottom: 12%;
+  opacity: 0.85;
+}
+
+/* 关闭 */
+.y-icon-close::before,
+.y-icon-close::after {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 3rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+}
+.y-icon-close::before { transform: rotate(45deg); }
+.y-icon-close::after { transform: rotate(-45deg); }
+
+/* 箭头右 */
+.y-icon-arrow-right::before {
+  content: '';
+  width: 40%;
+  height: 3rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+}
+.y-icon-arrow-right::after {
+  content: '';
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 18%;
+}
+
+/* 禁拍 */
+.y-icon-nophoto::before {
+  content: '';
+  width: 55%;
+  height: 40%;
+  border: 3rpx solid currentColor;
+  border-radius: 6rpx;
+}
+.y-icon-nophoto::after {
+  content: '';
+  width: 70%;
+  height: 3rpx;
+  background: currentColor;
+  transform: rotate(-35deg);
+  position: absolute;
+}
+
+/* 分享 */
+.y-icon-share::before {
+  content: '';
+  width: 3rpx;
+  height: 50%;
+  background: currentColor;
+  position: absolute;
+  bottom: 20%;
+}
+.y-icon-share::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-bottom: 12rpx solid currentColor;
+  position: absolute;
+  top: 18%;
+}
+
+/* 保存 */
+.y-icon-save::before {
+  content: '';
+  width: 60%;
+  height: 70%;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+}
+.y-icon-save::after {
+  content: '';
+  width: 40%;
+  height: 3rpx;
+  background: currentColor;
+  position: absolute;
+  top: 38%;
+}

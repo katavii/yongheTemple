@@ -1,0 +1,3 @@
+<view class="avatar {{size}} {{glow && animationEnabled ? 'avatar-glow' : ''}}" style="background: {{bgColor}};">
+  <text class="avatar-char">{{char}}</text>
+</view>

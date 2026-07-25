@@ -1,0 +1,23 @@
+<view class="loading-wrap {{animationEnabled ? '' : 'no-animation'}}">
+  <view class="incense-scene">
+    <view class="incense-pot">
+      <view class="pot-rim"></view>
+      <view class="pot-body"></view>
+      <view class="pot-base"></view>
+      <view class="sticks">
+        <view class="stick" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+      </view>
+    </view>
+    <view class="smoke-group" wx:if="{{animationEnabled}}">
+      <view class="smoke smoke-rise"></view>
+      <view class="smoke smoke-rise smoke-2"></view>
+      <view class="smoke smoke-rise smoke-3"></view>
+    </view>
+  </view>
+  <view class="loading-dots" wx:if="{{animationEnabled}}">
+    <view class="dot"></view>
+    <view class="dot"></view>
+    <view class="dot"></view>
+  </view>
+  <text class="loading-text" wx:if="{{showText}}">{{text}}</text>
+</view>

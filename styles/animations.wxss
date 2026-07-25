@@ -1,0 +1,162 @@
+/* 全局卡片/按钮微动效 */
+.animation-float {
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+/* 佛像柔光光晕动画 */
+.avatar-glow {
+  animation: glow 4s ease infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 8rpx #E6C26E; }
+  to { box-shadow: 0 0 16rpx #E6C26E; }
+}
+
+/* 弹窗弹性弹出 */
+.popup-enter {
+  animation: popupScale 0.3s ease-out forwards;
+}
+
+@keyframes popupScale {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 鎏金闪光 */
+.gold-shimmer {
+  animation: shimmer 4s ease infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* 祥云上浮 */
+.cloud-float {
+  animation: cloudMove 15s linear infinite;
+}
+
+@keyframes cloudMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-60rpx); }
+}
+
+/* 灯笼摇摆 */
+.lantern-swing {
+  animation: lanternSwing 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes lanternSwing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* 呼吸缩放定位点 */
+.breath-scale {
+  animation: breath 2s ease-in-out infinite;
+}
+
+@keyframes breath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* 香炉冒烟 */
+.smoke-rise {
+  animation: smokeRise 2s ease-out infinite;
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  100% { transform: translateY(-40rpx) scale(1.5); opacity: 0; }
+}
+
+/* 页面渐显上浮 */
+.fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 莲花烟花 */
+.lotus-burst {
+  animation: lotusBurst 0.5s ease-out forwards;
+}
+
+@keyframes lotusBurst {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 柔光微动效按钮 */
+.btn-glow {
+  animation: btnGlow 2s ease-in-out infinite;
+}
+
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 4rpx 20rpx rgba(214, 194, 110, 0.4); }
+  50% { box-shadow: 0 8rpx 30rpx rgba(214, 194, 110, 0.7); }
+}
+
+/* 高亮关键词鎏金 */
+.keyword-gold {
+  color: #E6C26E;
+  animation: keywordPulse 4s ease infinite alternate;
+}
+
+@keyframes keywordPulse {
+  from { text-shadow: 0 0 4rpx rgba(230, 194, 110, 0.3); }
+  to { text-shadow: 0 0 12rpx rgba(230, 194, 110, 0.8); }
+}
+
+/* 页面切换祥云溶解 */
+.page-dissolve {
+  animation: pageDissolve 0.3s ease-out forwards;
+}
+
+@keyframes pageDissolve {
+  from { opacity: 0; filter: blur(4rpx); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* 鎏金边框微光 */
+.border-glow {
+  animation: borderGlow 4s ease infinite alternate;
+}
+
+@keyframes borderGlow {
+  from { box-shadow: 0 0 8rpx rgba(230, 194, 110, 0.3); }
+  to { box-shadow: 0 0 20rpx rgba(230, 194, 110, 0.6); }
+}
+
+/* 无动效模式 */
+.no-animation .animation-float,
+.no-animation .avatar-glow,
+.no-animation .popup-enter,
+.no-animation .gold-shimmer,
+.no-animation .cloud-float,
+.no-animation .lantern-swing,
+.no-animation .breath-scale,
+.no-animation .smoke-rise,
+.no-animation .fade-in-up,
+.no-animation .lotus-burst,
+.no-animation .btn-glow,
+.no-animation .keyword-gold,
+.no-animation .page-dissolve,
+.no-animation .border-glow {
+  animation: none !important;
+  transition: none !important;
+}

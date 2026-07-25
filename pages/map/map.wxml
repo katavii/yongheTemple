@@ -1,0 +1,51 @@
+<view class="map-page {{animationEnabled ? '' : 'no-animation'}}">
+  <view class="map-header">
+    <view class="header-title-row">
+      <text class="header-title">卡通导览地图</text>
+      <text class="header-sub">双指缩放 · 点击殿堂查看详情</text>
+    </view>
+    <view class="map-toolbar">
+      <view class="toolbar-btn" bindtap="goRoutes">
+        <y-icon name="route" size="sm" color="#D85A4A" />
+        <text>游览路线</text>
+      </view>
+      <view class="toolbar-btn" bindtap="resetView">
+        <y-icon name="reset" size="sm" color="#D85A4A" />
+        <text>重置视图</text>
+      </view>
+      <view class="toolbar-btn primary" bindtap="locateMe">
+        <y-icon name="locate" size="sm" color="#FFFFFF" />
+        <text>定位</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="canvas-wrap">
+    <canvas
+      type="2d"
+      id="mapCanvas"
+      class="map-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+    <view class="map-loading" wx:if="{{!mapLoaded}}">
+      <incense-loading text="地图加载中..." animationEnabled="{{animationEnabled}}" showText="{{true}}" />
+    </view>
+  </view>
+
+  <view class="map-legend safe-bottom">
+    <view class="legend-item" wx:for="{{legendItems}}" wx:key="type">
+      <y-icon name="{{item.icon}}" size="sm" color="{{item.color}}" />
+      <text class="legend-text">{{item.label}}</text>
+    </view>
+  </view>
+
+  <temple-popup
+    visible="{{popupVisible}}"
+    temple="{{selectedTemple}}"
+    animationEnabled="{{animationEnabled}}"
+    bind:close="onPopupClose"
+    bind:navigate="onPopupNavigate"
+  />
+</view>

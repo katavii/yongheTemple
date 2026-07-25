@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "云游雍和",
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "incense-loading": "/components/incense-loading/incense-loading"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "佛像科普",
+  "navigationBarBackgroundColor": "#D85A4A",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "buddha-avatar": "/components/buddha-avatar/buddha-avatar",
+    "y-icon": "/components/y-icon/y-icon"
+  }
+}

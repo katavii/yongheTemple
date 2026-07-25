@@ -1,0 +1,135 @@
+.routes-page {
+  min-height: 100vh;
+  padding: var(--space-lg);
+  background: var(--color-bg);
+}
+
+.page-header {
+  margin-bottom: var(--space-xl);
+}
+
+.header-title {
+  font-size: var(--font-title);
+  font-weight: 800;
+  color: var(--color-text);
+  display: block;
+}
+
+.header-desc {
+  font-size: 26rpx;
+  color: var(--color-text-muted);
+  margin-top: 8rpx;
+  display: block;
+}
+
+.header-ornament {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: var(--space-md);
+}
+
+.route-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.route-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  border: 1rpx solid rgba(230, 194, 110, 0.2);
+}
+
+.route-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.route-icon-wrap {
+  width: 88rpx;
+  height: 88rpx;
+  background: rgba(216, 90, 74, 0.08);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  border: 2rpx solid rgba(230, 194, 110, 0.3);
+}
+
+.route-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  display: block;
+}
+
+.route-duration {
+  font-size: var(--font-caption);
+  color: var(--color-gold-dark);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.route-desc {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.route-temples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.temple-chip {
+  background: rgba(216, 90, 74, 0.08);
+  color: var(--color-primary);
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-small);
+  border: 1rpx solid rgba(216, 90, 74, 0.15);
+}
+
+.photo-section {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 20rpx;
+  margin-bottom: var(--space-md);
+  border: 1rpx solid rgba(230, 194, 110, 0.2);
+}
+
+.photo-title {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.photo-spot {
+  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+  display: block;
+  line-height: 1.6;
+}
+
+.photo-time {
+  font-size: var(--font-small);
+  color: var(--color-text-muted);
+  display: block;
+  margin-top: 8rpx;
+}
+
+.route-btn {
+  width: 100% !important;
+}

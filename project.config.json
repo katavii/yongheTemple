@@ -1,0 +1,29 @@
+{
+  "description": "雍和宫卡通动感导览小程序 - 云游雍和",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": [
+      "typescript"
+    ]
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "appid": "wx9a23f2f105bebb81",
+  "projectname": "云游雍和",
+  "editorSetting": {},
+  "libVersion": "3.16.2"
+}

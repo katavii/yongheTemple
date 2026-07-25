@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "y-icon": "/components/y-icon/y-icon",
+    "buddha-avatar": "/components/buddha-avatar/buddha-avatar"
+  }
+}

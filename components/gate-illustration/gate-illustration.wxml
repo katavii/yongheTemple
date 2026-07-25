@@ -1,0 +1,65 @@
+<view class="hall-wrap {{animationEnabled ? '' : 'no-animation'}}">
+  <!-- 远景红墙 -->
+  <view class="mid-wall"></view>
+
+  <!-- 祥云托殿 -->
+  <view class="cloud-group cloud-left {{animationEnabled ? 'cloud-drift' : ''}}">
+    <view class="xiangyun xiangyun-lg"></view>
+    <view class="xiangyun xiangyun-sm"></view>
+  </view>
+  <view class="cloud-group cloud-right {{animationEnabled ? 'cloud-drift' : ''}}" style="animation-delay: 2s;">
+    <view class="xiangyun xiangyun-sm"></view>
+    <view class="xiangyun xiangyun-lg"></view>
+  </view>
+
+  <!-- 主殿正立面 -->
+  <view class="hall-main {{animationEnabled ? 'hall-reveal' : ''}}">
+    <!-- 重檐庑殿顶 -->
+    <view class="roof-upper">
+      <view class="roof-upper-body"></view>
+      <view class="roof-upper-ridge"></view>
+      <view class="roof-upper-eave"></view>
+      <view class="roof-ornament roof-ornament-l"></view>
+      <view class="roof-ornament roof-ornament-r"></view>
+    </view>
+    <view class="roof-lower">
+      <view class="roof-lower-body"></view>
+      <view class="roof-lower-ridge"></view>
+      <view class="roof-lower-eave"></view>
+    </view>
+
+    <!-- 额枋彩画 -->
+    <view class="frieze">
+      <view class="frieze-pattern"></view>
+    </view>
+
+    <!-- 殿身红墙 -->
+    <view class="hall-body">
+      <view class="pillar pillar-l"></view>
+      <view class="doors-row">
+        <view class="door-panel" wx:for="{{[1,2,3]}}" wx:key="*this">
+          <view class="door-lattice">
+            <view class="lattice-bar lattice-h" wx:for="{{[1,2,3,4]}}" wx:key="*this"></view>
+            <view class="lattice-bar lattice-v" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"></view>
+          </view>
+          <view class="door-knob"></view>
+        </view>
+      </view>
+      <view class="pillar pillar-r"></view>
+    </view>
+
+    <!-- 汉白玉台基 -->
+    <view class="platform">
+      <view class="platform-face"></view>
+      <view class="steps-row">
+        <view class="step-block" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 前景祥云 -->
+  <view class="foreground-clouds">
+    <view class="fg-cloud fg-cloud-l {{animationEnabled ? 'cloud-drift-slow' : ''}}"></view>
+    <view class="fg-cloud fg-cloud-r {{animationEnabled ? 'cloud-drift-slow' : ''}}" style="animation-delay: 3s;"></view>
+  </view>
+</view>

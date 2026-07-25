@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "智能游览路线",
+  "navigationBarBackgroundColor": "#F8F3E9",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "y-icon": "/components/y-icon/y-icon"
+  }
+}

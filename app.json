@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/welcome/welcome",
+    "pages/map/map",
+    "pages/buddha-detail/buddha-detail",
+    "pages/routes/routes",
+    "pages/search/search",
+    "pages/poster/poster",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F8F3E9",
+    "navigationBarTitleText": "云游雍和",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F3E9",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在景区内显示您的位置，提供导览导航服务"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
